@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة العمر</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to right, #4facfe, #00f2fe);
+  color: white;
+}
+
+.container {
+  margin-top: 80px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+input {
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: none;
+  background: white;
+  color: #333;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #ddd;
+}
+
+.result {
+  margin-top: 25px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.extra {
+  margin-top: 10px;
+  font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+  <h1>🎂 احسب عمرك</h1>
+
+  <input type="date" id="birthdate">
+  <br>
+  <button onclick="calculateAge()">احسب</button>
+
+  <div class="result" id="result"></div>
+  <div class="extra" id="daysLived"></div>
+  <div class="extra" id="nextBirthday"></div>
+</div>
+
+<script>
+function calculateAge() {
+  let birth = new Date(document.getElementById("birthdate").value);
+  let today = new Date();
+
+  if (!birth.getTime()) {
+    alert("من فضلك اختار تاريخ صح");
+    return;
+  }
+
+  let years = today.getFullYear() - birth.getFullYear();
+  let months = today.getMonth() - birth.getMonth();
+  let days = today.getDate() - birth.getDate();
+
+  if (days < 0) {
+    months--;
+    let lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+    days += lastMonth.getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  // عرض العمر
+  document.getElementById("result").innerHTML =
+    "🎉 عمرك هو: " + years + " سنة و " + months + " شهر و " + days + " يوم";
+
+  // عدد الأيام اللي عشتها
+  let diffTime = today - birth;
+  let totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+  document.getElementById("daysLived").innerHTML =
+    "📅 عشت حوالي: " + totalDays + " يوم";
+
+  // عيد الميلاد القادم
+  let next = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
+  if (today > next) {
+    next.setFullYear(today.getFullYear() + 1);
+  }
+
+  let diff = next - today;
+  let daysLeft = Math.ceil(diff / (1000 * 60 * 60 * 24));
+
+  document.getElementById("nextBirthday").innerHTML =
+    "🎂 باقي على عيد ميلادك: " + daysLeft + " يوم";
+}
+</script>
+
+</body>
+</html>
